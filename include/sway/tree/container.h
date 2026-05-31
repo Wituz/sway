@@ -132,6 +132,13 @@ struct sway_container {
 	// Hidden scratchpad containers have a NULL parent.
 	bool scratchpad;
 
+	// When true, the container's floating position is taken from the client's
+	// own request (e.g. an X11 client's xsurface->x/y) rather than being
+	// centered by sway. Enabled via `floating enable independent`. Intended
+	// for XWayland apps like Unreal Editor whose menus open as toplevels at
+	// app-computed coordinates.
+	bool independent;
+
 	// Stores last output size and position for adjusting coordinates of
 	// scratchpad windows.
 	// Unused for non-scratchpad windows.

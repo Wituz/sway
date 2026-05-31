@@ -592,6 +592,13 @@ static void handle_request_configure(struct wl_listener *listener, void *data) {
 		view->natural_height = ev->height;
 		container_floating_resize_and_center(view->container);
 
+		if (view->container->independent) {
+			view->container->pending.x = ev->x;
+			view->container->pending.y = ev->y;
+			view->container->pending.content_x = ev->x;
+			view->container->pending.content_y = ev->y;
+		}
+
 		configure(view, view->container->pending.content_x,
 				view->container->pending.content_y,
 				view->container->pending.content_width,
